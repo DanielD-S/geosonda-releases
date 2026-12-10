@@ -12,7 +12,7 @@ su orden, revisa esas referencias.
 públicos, sin saber programar.**
 
 GeoSonda es un programa gratuito para Windows, hecho en Chile por
-[Pudumaps SPA](https://github.com/DanielD-S). Le pegas la dirección de un visor
+[Daniel Díaz]([https://github.com/DanielD-S](https://www.linkedin.com/in/danieldiazsant/)). Le pegas la dirección de un visor
 de mapas, te muestra qué capas de información hay detrás y te las deja en un
 archivo que puedes abrir en QGIS, ArcGIS, Excel o Google Earth.
 
