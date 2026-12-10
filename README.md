@@ -1,2 +1,290 @@
-# geosonda-releases
-Instaladores de GeoSonda (Pudumaps SPA)
+<!--
+Este archivo es la página principal (README) del repositorio público
+DanielD-S/geosonda-releases: el proceso "Publicar versión" lo copia allá en
+cada versión. Escribe pensando en cualquier persona, sin conocimientos técnicos.
+Los títulos "1." a "8." se citan como "punto N" en el propio texto: si cambias
+su orden, revisa esas referencias.
+-->
+
+# GeoSonda
+
+**Encuentra y descarga los datos que hay detrás de los visores de mapas
+públicos, sin saber programar.**
+
+GeoSonda es un programa gratuito para Windows, hecho en Chile por
+[Pudumaps SPA](https://github.com/DanielD-S). Le pegas la dirección de un visor
+de mapas, te muestra qué capas de información hay detrás y te las deja en un
+archivo que puedes abrir en QGIS, ArcGIS, Excel o Google Earth.
+
+**[⬇ Descargar la última versión](https://github.com/DanielD-S/geosonda-releases/releases/latest)**
+· [Cómo instalar](#1-descargar)
+· [Uso responsable](#uso-responsable)
+· [Aviso legal](#aviso-legal)
+
+---
+
+## Por qué existe
+
+Muchísima información pública se muestra en visores de mapas: municipios,
+ministerios, servicios del Estado, universidades. Se puede *ver*, pero
+descargarla para trabajar con ella suele ser otra historia: no hay botón de
+descarga, o hay que saber de servicios web, protocolos y programación.
+
+Obtener datos de sitios web de forma automática (lo que en inglés se llama
+*scraping*) es posible hace años, pero ha sido casi exclusivo de quienes
+programan. **GeoSonda nace de la necesidad de acercar esa posibilidad al mundo
+geo**: que una geógrafa, un planificador urbano, un funcionario municipal, una
+estudiante, un periodista o una consultora puedan llegar a los datos públicos
+sin escribir una línea de código.
+
+Eso sí, GeoSonda **no «raspa» páginas**. Casi todos los visores públicos piden
+sus datos a un **servicio estándar** (ArcGIS, WFS, OGC API y otros), que el
+propio organismo publica para eso. GeoSonda encuentra ese servicio y le hace las
+mismas consultas públicas, por partes y con pausas para no sobrecargarlo. Tú
+decides qué capas bajar.
+
+## Qué hace, en tres pasos
+
+1. **Pegas la dirección** del visor de mapas (o del servicio, si ya la conoces)
+   y pulsas **Sondear**.
+2. **GeoSonda abre el visor por dentro**, como lo harías tú en el navegador, y
+   anota de dónde saca sus datos. Te muestra la lista de capas, con su tipo
+   (puntos, líneas o polígonos) y cuántos registros tiene cada una.
+3. **Marcas las capas que te sirven y pulsas Extraer.** Puedes bajar todo o
+   solo lo de una región o comuna de Chile, en el formato que prefieras:
+   - **GeoPackage** (`.gpkg`), para QGIS o ArcGIS.
+   - **CSV**, para Excel o planillas.
+   - **KMZ**, para Google Earth.
+
+Junto a los datos, GeoSonda guarda una **ficha de la fuente** con una cita
+sugerida (institución, nombre de la capa, dirección y fecha de consulta), para
+que siempre sepas de dónde salió cada dato y puedas citarlo.
+
+## Qué puede bajar y qué no
+
+| Puede bajar (datos con tabla de atributos) | Detecta, pero no baja |
+| --- | --- |
+| Capas de servidores ArcGIS (MapServer y FeatureServer) | Imágenes de mapa (WMS, WMTS y teselas): son fotos del mapa, no datos |
+| Servicios WFS (por ejemplo, de GeoServer) | Teselas vectoriales (MVT): traen geometrías simplificadas |
+| Servicios OGC API Features | Sistemas cerrados o hechos a medida, sin un servicio estándar |
+| Archivos GeoJSON, KML, KMZ, Shapefile (zip) y GeoPackage | Sitios que exigen usuario y contraseña: GeoSonda **no** entra a ellos |
+
+Cuando un visor no usa un servicio estándar, GeoSonda te lo dice y te muestra
+lo que encontró, para que sepas por dónde seguir.
+
+## Requisitos
+
+- Windows 10 u 11.
+- Conexión a internet.
+- Espacio en disco para el programa y para el navegador que usa por dentro
+  (Chromium, unos 150 MB), que se descarga solo la primera vez que abres un
+  visor.
+- No necesitas permisos de administrador.
+
+## Privacidad
+
+GeoSonda no tiene publicidad ni estadísticas de uso, y **Pudumaps SPA no
+recibe tu actividad ni los datos que descargas**. Como todo programa que usa
+internet, se conecta a otros sitios, y cada uno puede ver tu dirección IP:
+
+- los visores y servicios que tú le indicas y, al abrir un visor, los sitios
+  que ese visor usa (mapas de fondo, estadísticas del propio portal, etc.);
+- GitHub, para buscar si hay una versión nueva;
+- el servidor de descarga de Chromium, la primera vez;
+- OpenStreetMap y unpkg.com, para la vista previa del mapa.
+
+Los archivos que extraes y el historial del programa quedan solo en tu
+computador.
+
+---
+
+## Instalar y comprobar que el instalador es el original
+
+Esta parte explica cómo instalar GeoSonda, qué hacer si Windows o el antivirus
+muestran un aviso y cómo revisar tú mismo que el archivo es el auténtico.
+
+### 1. Descargar
+
+1. Entra a <https://github.com/DanielD-S/geosonda-releases/releases/latest>.
+2. Abajo, en **Assets**, descarga `GeoSonda-Setup-X.Y.Z.exe` (X.Y.Z es el
+   número de versión, por ejemplo `0.2.0`).
+
+Descárgalo solo desde esa página. Si alguien te lo envía por correo, chat o
+pendrive, compruébalo como se explica en el punto 4 antes de abrirlo.
+
+### 2. Instalar
+
+Abre el archivo descargado y sigue el asistente. Puedes elegir si quieres un
+acceso directo en el escritorio (viene marcado).
+
+- **No pide permisos de administrador**: se instala solo para tu usuario, en
+  la carpeta `%LOCALAPPDATA%\Programs\GeoSonda`
+  (por ejemplo `C:\Users\tu_nombre\AppData\Local\Programs\GeoSonda`).
+- Crea un acceso en el menú Inicio y, si lo dejaste marcado, en el escritorio.
+- La primera vez que GeoSonda abre un visor de mapas descarga el navegador que
+  usa por dentro (Chromium, unos 150 MB). Solo pasa una vez; necesita internet.
+
+### 3. Si Windows muestra «Windows protegió su PC»
+
+Es la pantalla azul de **SmartScreen**. Aparece porque el instalador todavía
+no tiene **firma digital** (un certificado comprado que identifica al
+fabricante) y porque cada versión nueva es un archivo que Windows aún no ha
+visto muchas veces. No significa que se haya encontrado un virus.
+
+Si lo descargaste de la página del punto 1 (y, si quieres más seguridad, lo
+comprobaste como en el punto 4):
+
+1. Pulsa **Más información**.
+2. Pulsa **Ejecutar de todas formas**.
+
+### 4. Comprobar que el archivo es el original (SHA-256)
+
+Cada versión publica una «huella» del instalador, llamada **SHA-256**: un
+texto de 64 letras y números. Si el archivo que tienes cambió aunque sea en un
+solo byte (descarga dañada o archivo alterado), su huella es otra.
+
+1. En la página de la versión, al final de la descripción, está el bloque
+   **Verificación** con el SHA-256. También está en el archivo
+   `GeoSonda-Setup-X.Y.Z.exe.sha256` de **Assets** (se abre con el Bloc de
+   notas).
+2. Abre la carpeta donde descargaste el instalador (normalmente
+   **Descargas**).
+3. Haz clic en la barra de direcciones de la carpeta, escribe `powershell` y
+   presiona Enter. Se abre una ventana azul o negra en esa carpeta.
+4. Escribe este comando, cambiando `X.Y.Z` por la versión, y presiona Enter:
+
+   ```powershell
+   Get-FileHash .\GeoSonda-Setup-X.Y.Z.exe -Algorithm SHA256
+   ```
+
+5. Compara el texto de la columna **Hash** con el publicado. Deben ser
+   iguales (da lo mismo si uno está en mayúsculas y el otro en minúsculas).
+   - **Iguales**: el archivo es exactamente el que se publicó.
+   - **Distintos**: no lo abras. Bórralo y descárgalo de nuevo desde la página
+     del punto 1. Si vuelve a pasar, avísanos (punto 8).
+
+Lo mismo hace la actualización automática de GeoSonda por su cuenta: si la
+huella no coincide, no instala nada.
+
+### 5. Revisarlo tú mismo en VirusTotal
+
+[VirusTotal](https://www.virustotal.com) es un servicio gratuito que revisa un
+archivo con más de 60 antivirus a la vez.
+
+- **Subiendo el archivo**: en virustotal.com, pestaña **FILE**, elige el
+  instalador y espera el resultado.
+- **Sin subirlo**: pestaña **SEARCH**, pega el SHA-256 publicado y busca. Si
+  alguien ya lo revisó, verás el resultado.
+
+Es normal que uno o dos antivirus poco conocidos marquen un programa nuevo y
+sin firma digital (lo que se llama un **falso positivo**). Si lo marcan muchos,
+no lo instales y avísanos.
+
+Ojo: nadie puede «certificar» que un programa está libre de virus. Lo que sí
+puedes comprobar es que el archivo es el mismo que se publicó (punto 4) y qué
+opinan los antivirus sobre él (este punto).
+
+### 6. Si tu antivirus lo bloquea (falso positivo)
+
+1. Comprueba primero el SHA-256 (punto 4) y revisa en VirusTotal (punto 5).
+2. Si el archivo es el original, repórtalo como falso positivo a tu antivirus:
+   - **Microsoft Defender** (el que trae Windows):
+     <https://www.microsoft.com/en-us/wdsi/filesubmission> (pide iniciar
+     sesión con una cuenta Microsoft). Elige
+     «Software developer» o «Home customer», sube el archivo e indica que
+     crees que es un falso positivo («Incorrectly detected as malware»).
+   - Otros antivirus tienen una página similar; búscala como
+     «[nombre del antivirus] false positive».
+3. Avísanos también (punto 8), así lo reportamos desde nuestro lado.
+
+No desactives el antivirus para instalar GeoSonda.
+
+### 7. Desinstalar
+
+En Windows 11: **Configuración → Aplicaciones → Aplicaciones instaladas →
+GeoSonda → Desinstalar**. En Windows 10: **Configuración → Aplicaciones →
+Aplicaciones y características → GeoSonda → Desinstalar**. Se borra la carpeta
+del programa, sus accesos directos y el navegador Chromium que descargó. Los
+archivos que hayas extraído (GeoPackage, CSV, KMZ) no se tocan: quedan donde
+los guardaste.
+
+### 8. Avisar un problema
+
+En <https://github.com/DanielD-S/geosonda-releases/issues>. Indica la versión,
+qué aviso apareció (una captura ayuda) y, si es un antivirus, cuál. No incluyas
+contraseñas ni datos personales en el aviso: esa página es pública.
+
+---
+
+## Uso responsable
+
+GeoSonda existe para facilitar el acceso a **información pública**, no para
+saltarse reglas. Antes de tu primera descarga, el programa te muestra un
+resumen de estas condiciones y te pide aceptarlas:
+
+- **Descarga solo datos públicos.** GeoSonda no entra a sitios con clave ni
+  salta protecciones, y tú tampoco debes hacerlo. Si un visor pide usuario y
+  contraseña, un pago o una suscripción, esos datos no son para GeoSonda.
+- **Respeta las condiciones de cada portal.** Cada sitio puede tener su propia
+  licencia o condiciones de uso: algunas permiten todo, otras piden citar la
+  fuente y otras prohíben el uso comercial. Revísalas antes de usar los datos.
+  Que un dato se pueda *ver* no significa que se pueda *reutilizar* libremente.
+- **Cita siempre la fuente.** GeoSonda guarda una cita sugerida junto a los
+  datos; úsala en tus informes, mapas y publicaciones.
+- **Cuida los datos de personas.** Algunas capas traen nombres, RUT,
+  direcciones u otros datos personales. No los publiques, no los cruces con
+  otras fuentes para perfilar a alguien y no los uses para fines distintos de
+  aquellos para los que se publicaron, salvo que la ley lo permita.
+- **No sobrecargues los servidores.** Descarga solo lo que necesitas y no
+  repitas descargas grandes sin motivo. Los servidores públicos los pagamos
+  entre todos, y otras personas también los están usando.
+- **Si tienes dudas, pregunta.** Ante cualquier duda sobre si puedes usar un
+  dato, consulta al organismo que lo publica.
+
+**Usos que no apoyamos**, aunque técnicamente fueran posibles: vigilar o
+perfilar personas, acosar, discriminar, saturar o atacar servidores, eludir
+cobros o restricciones de acceso, o revender como propios datos de terceros sin
+permiso.
+
+## Aviso legal
+
+*Resumen en lenguaje simple. No es asesoría legal; si tienes un caso concreto,
+consulta a un abogado.*
+
+- **GeoSonda es una herramienta.** Quien decide qué capas descargar y qué hacer
+  con ellas es la persona que la usa. En lo que la ley permite, **Pudumaps SPA
+  no controla, revisa ni
+  guarda los datos que descargas, y no se hace responsable del uso que les
+  des** ni de los daños que ese uso cause a ti o a terceros.
+- **Los datos son de quien los publica.** Pertenecen a cada institución o
+  portal, con sus propias condiciones. Pudumaps SPA no es dueña de esos datos
+  ni garantiza que estén completos, correctos o actualizados.
+- **Se entrega «tal cual».** GeoSonda se ofrece gratis y sin garantías de que
+  funcione con todos los visores ni de que no tenga errores. Un sitio puede
+  cambiar en cualquier momento y dejar de ser compatible.
+- **Tu responsabilidad.** Al usar GeoSonda te comprometes a respetar la ley
+  chilena (y la de tu país, si usas el programa fuera de Chile), en especial
+  las normas sobre:
+  - **delitos informáticos** (Ley 21.459): no acceder a sistemas sin
+    autorización ni saltar medidas de seguridad, y no afectar su
+    funcionamiento;
+  - **protección de datos personales** (Ley 19.628, y la Ley 21.719 cuando
+    entre en vigencia, prevista para el 15-10-2027);
+  - **propiedad intelectual** (Ley 17.336), incluidas las licencias de cada
+    fuente de datos.
+- **Límites de este aviso.** Nada de lo anterior excluye la responsabilidad que
+  la ley no permite excluir, como la que corresponda por dolo o culpa grave, ni
+  limita los derechos irrenunciables que tengas como consumidor.
+
+Si eres titular de un servicio o portal y crees que GeoSonda se está usando de
+forma indebida contra él, escríbenos en
+[Issues](https://github.com/DanielD-S/geosonda-releases/issues) y lo
+revisaremos.
+
+## Sobre este repositorio
+
+Aquí solo se publican los **instaladores** de GeoSonda y esta guía. El código
+fuente es privado. Cada versión trae su instalador, su huella SHA-256 y las
+novedades, en [Releases](https://github.com/DanielD-S/geosonda-releases/releases).
+
+© 2026 Pudumaps SPA.
