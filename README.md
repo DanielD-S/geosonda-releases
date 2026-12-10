@@ -12,7 +12,7 @@ su orden, revisa esas referencias.
 públicos, sin saber programar.**
 
 GeoSonda es un programa gratuito para Windows, hecho en Chile por
-[Daniel Díaz]([https://github.com/DanielD-S](https://www.linkedin.com/in/danieldiazsant/)). Le pegas la dirección de un visor
+[Daniel Díaz](https://www.linkedin.com/in/danieldiazsant/). Le pegas la dirección de un visor
 de mapas, te muestra qué capas de información hay detrás y te las deja en un
 archivo que puedes abrir en QGIS, ArcGIS, Excel o Google Earth.
 
@@ -83,8 +83,8 @@ lo que encontró, para que sepas por dónde seguir.
 
 ## Privacidad
 
-GeoSonda no tiene publicidad ni estadísticas de uso, y **Pudumaps SPA no
-recibe tu actividad ni los datos que descargas**. Como todo programa que usa
+GeoSonda no tiene publicidad ni estadísticas de uso, y ** no
+recibo tu actividad ni los datos que descargas**. Como todo programa que usa
 internet, se conecta a otros sitios, y cada uno puede ver tu dirección IP:
 
 - los visores y servicios que tú le indicas y, al abrir un visor, los sitios
@@ -252,13 +252,12 @@ permiso.
 consulta a un abogado.*
 
 - **GeoSonda es una herramienta.** Quien decide qué capas descargar y qué hacer
-  con ellas es la persona que la usa. En lo que la ley permite, **Pudumaps SPA
+  con ellas es la persona que la usa. En lo que la ley permite, **Daniel Díaz (creador)
   no controla, revisa ni
   guarda los datos que descargas, y no se hace responsable del uso que les
   des** ni de los daños que ese uso cause a ti o a terceros.
 - **Los datos son de quien los publica.** Pertenecen a cada institución o
-  portal, con sus propias condiciones. Pudumaps SPA no es dueña de esos datos
-  ni garantiza que estén completos, correctos o actualizados.
+  portal, con sus propias condiciones. 
 - **Se entrega «tal cual».** GeoSonda se ofrece gratis y sin garantías de que
   funcione con todos los visores ni de que no tenga errores. Un sitio puede
   cambiar en cualquier momento y dejar de ser compatible.
@@ -287,4 +286,4 @@ Aquí solo se publican los **instaladores** de GeoSonda y esta guía. El código
 fuente es privado. Cada versión trae su instalador, su huella SHA-256 y las
 novedades, en [Releases](https://github.com/DanielD-S/geosonda-releases/releases).
 
-© 2026 Pudumaps SPA.
+© 2026 Daniel Díaz.
