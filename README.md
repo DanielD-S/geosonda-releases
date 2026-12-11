@@ -115,8 +115,10 @@ pendrive, compruébalo como se explica en el punto 4 antes de abrirlo.
 
 ### 2. Instalar
 
-Abre el archivo descargado y sigue el asistente. Puedes elegir si quieres un
-acceso directo en el escritorio (viene marcado).
+Abre el archivo descargado y sigue el asistente. Primero te muestra las
+condiciones de uso, el aviso legal y la privacidad (los mismos textos de esta
+página) y te pide aceptarlos para continuar. Después puedes elegir si quieres
+un acceso directo en el escritorio (viene marcado).
 
 - **No pide permisos de administrador**: se instala solo para tu usuario, en
   la carpeta `%LOCALAPPDATA%\Programs\GeoSonda`
