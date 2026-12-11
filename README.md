@@ -78,8 +78,8 @@ lo que encontró, para que sepas por dónde seguir.
 - Windows 10 u 11.
 - Conexión a internet.
 - Espacio en disco para el programa y para el navegador que usa por dentro
-  (Chromium, unos 150 MB), que se descarga solo la primera vez que abres un
-  visor.
+  (Chromium: unos 130 MB de descarga, cerca de 300 MB en disco), que se
+  descarga solo la primera vez que abres un visor.
 - No necesitas permisos de administrador.
 
 ## Privacidad
@@ -123,7 +123,8 @@ acceso directo en el escritorio (viene marcado).
   (por ejemplo `C:\Users\tu_nombre\AppData\Local\Programs\GeoSonda`).
 - Crea un acceso en el menú Inicio y, si lo dejaste marcado, en el escritorio.
 - La primera vez que GeoSonda abre un visor de mapas descarga el navegador que
-  usa por dentro (Chromium, unos 150 MB). Solo pasa una vez; necesita internet.
+  usa por dentro (Chromium, unos 130 MB) y lo avisa en pantalla. Necesita
+  internet. Puede repetirse tras una actualización que renueve ese navegador.
 
 ### 3. Si Windows muestra «Windows protegió su PC»
 
