@@ -210,13 +210,24 @@ GeoSonda → Desinstalar**. En Windows 10: **Configuración → Aplicaciones →
 Aplicaciones y características → GeoSonda → Desinstalar**. Se borra la carpeta
 del programa, sus accesos directos y el navegador Chromium que descargó. Los
 archivos que hayas extraído (GeoPackage, CSV, KMZ) no se tocan: quedan donde
-los guardaste.
+los guardaste. Tampoco se borran tus preferencias ni el registro de errores,
+que están en la carpeta `%APPDATA%\GeoSonda`; puedes eliminarla a mano.
 
 ### 8. Avisar un problema
 
 En <https://github.com/DanielD-S/geosonda-releases/issues>. Indica la versión,
-qué aviso apareció (una captura ayuda) y, si es un antivirus, cuál. No incluyas
-contraseñas ni datos personales en el aviso: esa página es pública.
+qué aviso apareció (una captura ayuda) y, si es un antivirus, cuál.
+
+Si el problema ocurre dentro del programa, pulsa **Ver registro** (abajo a la
+derecha) y luego **Copiar diagnóstico**, y pega ese texto en tu aviso. Trae la
+versión, tu sistema, la dirección que sondeaste y los últimos mensajes y
+errores. GeoSonda guarda esos mensajes en un archivo de tu computador
+(`%APPDATA%\GeoSonda\geosonda.log`) y no los envía a ninguna parte: solo salen
+si tú los copias.
+
+No incluyas contraseñas ni datos personales en el aviso: esa página es pública.
+Del diagnóstico se quitan tu nombre de usuario y las claves que vengan en una
+dirección, pero revísalo antes de pegarlo.
 
 ---
 
