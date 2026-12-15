@@ -61,11 +61,23 @@ Junto a los datos, GeoSonda guarda una **ficha de la fuente** con una cita
 sugerida (institución, nombre de la capa, dirección y fecha de consulta), para
 que siempre sepas de dónde salió cada dato y puedas citarlo.
 
+### Si no sabes qué visor tiene lo que buscas
+
+Pulsa **Buscar datos…** y escribe el tema con tus palabras: *relaves*,
+*ciclovías*, *plan regulador Valparaíso*. GeoSonda busca en el catálogo
+nacional de datos geoespaciales de Chile (<https://geoportal.cl/catalog>) y te
+muestra qué institución publica cada dato y de qué fecha es. Eliges uno, pulsas
+**Sondear esta ficha** y queda listo para extraer.
+
+Solo aparecen las fichas que llevan directo a un servicio o a un archivo que
+GeoSonda sabe abrir, cerca de 4 de cada 10 del catálogo. Algunas pueden fallar
+si el servidor de la institución no está respondiendo.
+
 ## Qué puede bajar y qué no
 
 | Puede bajar (datos con tabla de atributos) | Detecta, pero no baja |
 | --- | --- |
-| Capas de servidores ArcGIS (MapServer y FeatureServer) | Imágenes de mapa (WMS, WMTS y teselas): son fotos del mapa, no datos |
+| Capas de servidores ArcGIS (MapServer y FeatureServer) | Imágenes de mapa (WMS, WMTS y teselas): son fotos del mapa, no datos. Si el mismo servidor ofrece también los datos de esa capa, GeoSonda los encuentra y los baja |
 | Servicios WFS (por ejemplo, de GeoServer) | Teselas vectoriales (MVT): traen geometrías simplificadas |
 | Servicios OGC API Features | Sistemas cerrados o hechos a medida, sin un servicio estándar |
 | Archivos GeoJSON, KML, KMZ, Shapefile (zip) y GeoPackage | Sitios que exigen usuario y contraseña: GeoSonda **no** entra a ellos |
@@ -90,12 +102,19 @@ internet, se conecta a otros sitios, y cada uno puede ver tu dirección IP:
 
 - los visores y servicios que tú le indicas y, al abrir un visor, los sitios
   que ese visor usa (mapas de fondo, estadísticas del propio portal, etc.);
+- geoportal.cl, cuando abres «Buscar datos…», para leer el catálogo nacional;
+  lo que escribes en el buscador no se envía;
+- el servidor que entrega el dato, cuando eliges una ficha de ese catálogo y
+  pulsas «Sondear esta ficha»; puede ser de la institución o de un tercero;
 - GitHub, para buscar si hay una versión nueva;
 - el servidor de descarga de Chromium, la primera vez;
 - OpenStreetMap y unpkg.com, para la vista previa del mapa.
 
-Los archivos que extraes y el historial del programa quedan solo en tu
-computador.
+Los archivos que extraes, el historial y el registro del programa quedan solo
+en tu computador. El registro anota lo que hace GeoSonda, los errores y las
+direcciones que sondeas; sirve para avisar un problema y solo sale de tu
+computador si tú lo copias. Al desinstalar no se borran: puedes eliminar el
+historial y el registro a mano, en la carpeta %APPDATA%\GeoSonda.
 
 ---
 
@@ -275,7 +294,9 @@ autor, publica GeoSonda.
   del uso que les des** ni de los daños que ese uso cause a ti o a terceros.
 - **Los datos son de quien los publica.** Pertenecen a cada institución o
   portal, con sus propias condiciones. Pudumaps no es dueño de esos datos ni
-  garantiza que estén completos, correctos o actualizados.
+  garantiza que estén completos, correctos o actualizados. GeoSonda es un
+  proyecto independiente: no pertenece a la IDE Chile, a geoportal.cl ni a
+  las instituciones que publican los datos, ni cuenta con su respaldo.
 - **Se entrega «tal cual».** GeoSonda se ofrece gratis y sin garantías de que
   funcione con todos los visores ni de que no tenga errores. Un sitio puede
   cambiar en cualquier momento y dejar de ser compatible.
