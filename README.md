@@ -89,6 +89,12 @@ en un solo GeoPackage, con estas capas:
 - **Áreas homogéneas** (opcional): zonas con el valor unitario del suelo que usó
   cada reavalúo.
 
+Para mirar antes de descargar, elige una comuna y pulsa **Vista previa**: se abre
+en tu navegador un mapa con hasta 400 predios de un mismo sector, y al hacer clic
+en uno ves su rol, destino, dirección y avalúo. Como el SII solo entrega archivos
+completos, GeoSonda baja el de esa comuna para mostrarlo; si después la
+descargas, por lo general no lo baja de nuevo.
+
 Antes de usarlos, ten en cuenta:
 
 - Son datos **referenciales**: no acreditan deslindes ni límites comunales,
