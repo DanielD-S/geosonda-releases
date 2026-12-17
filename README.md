@@ -73,6 +73,42 @@ Solo aparecen las fichas que llevan directo a un servicio o a un archivo que
 GeoSonda sabe abrir, cerca de 4 de cada 10 del catálogo. Algunas pueden fallar
 si el servidor de la institución no está respondiendo.
 
+### Predios, roles y avalúos del SII
+
+El Servicio de Impuestos Internos publica su cartografía
+[comuna por comuna](https://www.sii.cl/servicios_online/1048-cartografia_digital-.html),
+en archivos comprimidos. En GeoSonda abres **Fuentes conocidas**, eliges la
+opción del **SII**, marcas las comunas o regiones que necesitas y quedan juntas
+en un solo GeoPackage, con estas capas:
+
+- **Predios**: el contorno de cada uno con su rol, destino, dirección y avalúo
+  fiscal. En los edificios y condominios (`Bien común`) indica cuántas unidades
+  hay (`UNIDADES`) y cuánto suman sus avalúos (`AVALUO_UNIDADES`).
+- **Roles**: un punto por cada rol, incluidos departamentos, bodegas y
+  estacionamientos.
+- **Áreas homogéneas** (opcional): zonas con el valor unitario del suelo que usó
+  cada reavalúo.
+
+Antes de usarlos, ten en cuenta:
+
+- Son datos **referenciales**: no acreditan deslindes ni límites comunales,
+  regionales o internacionales, pueden tener diferencias con el inmueble y no
+  reemplazan un certificado del SII.
+- Los términos de uso de sii.cl autorizan el uso **personal y no comercial**,
+  citando la fuente. Para usarlos en un trabajo comercial, o para compartir o
+  publicar los archivos, pide antes autorización al SII.
+- No traen nombres ni RUT, pero la dirección, el rol y el avalúo pueden
+  relacionarse con una persona. No los uses para perfilar ni molestar a nadie.
+- Un mismo rol puede aparecer en varias filas. Para sumar avalúos sin contar de
+  más, usa la capa de roles y suma `AVALUO_TOTAL / VECES`.
+- Isla de Pascua y Juan Fernández quedan en capas propias, porque usan otro
+  sistema de coordenadas.
+- Si el SII no tiene publicado el archivo de una comuna, GeoSonda lo avisa y
+  baja las demás.
+- En diciembre de 2026, los archivos de once comunas aparecían en la página del
+  SII bajo el nombre de otra. GeoSonda busca cada comuna en el archivo donde
+  están sus datos y comprueba su contenido; si no calza, no la incluye y te avisa.
+
 ## Qué puede bajar y qué no
 
 | Puede bajar (datos con tabla de atributos) | Detecta, pero no baja |
@@ -104,6 +140,8 @@ internet, se conecta a otros sitios, y cada uno puede ver tu dirección IP:
   que ese visor usa (mapas de fondo, estadísticas del propio portal, etc.);
 - geoportal.cl, cuando abres «Buscar datos…», para leer el catálogo nacional;
   lo que escribes en el buscador no se envía;
+- sii.cl, cuando descargas la cartografía del SII; ese sitio puede ver qué
+  comunas pides;
 - el servidor que entrega el dato, cuando eliges una ficha de ese catálogo y
   pulsas «Sondear esta ficha»; puede ser de la institución o de un tercero;
 - GitHub, para buscar si hay una versión nueva;
@@ -111,10 +149,11 @@ internet, se conecta a otros sitios, y cada uno puede ver tu dirección IP:
 - OpenStreetMap y unpkg.com, para la vista previa del mapa.
 
 Los archivos que extraes, el historial y el registro del programa quedan solo
-en tu computador. El registro anota lo que hace GeoSonda, los errores y las
-direcciones que sondeas; sirve para avisar un problema y solo sale de tu
-computador si tú lo copias. Al desinstalar no se borran: puedes eliminar el
-historial y el registro a mano, en la carpeta %APPDATA%\GeoSonda.
+en tu computador. El registro anota lo que hace GeoSonda, los errores, las
+direcciones que sondeas y las comunas del SII que eliges; sirve para avisar un
+problema y solo sale de tu computador si tú lo copias. Al desinstalar no se
+borran: puedes eliminar el historial y el registro a mano, en la carpeta
+%APPDATA%\GeoSonda.
 
 ---
 
@@ -266,9 +305,10 @@ resumen de estas condiciones y te pide aceptarlas:
 - **Cita siempre la fuente.** GeoSonda guarda una cita sugerida junto a los
   datos; úsala en tus informes, mapas y publicaciones.
 - **Cuida los datos de personas.** Algunas capas traen nombres, RUT,
-  direcciones u otros datos personales. No los publiques, no los cruces con
-  otras fuentes para perfilar a alguien y no los uses para fines distintos de
-  aquellos para los que se publicaron, salvo que la ley lo permita.
+  direcciones, avalúos u otros datos que pueden relacionarse con una persona.
+  No los publiques, no los cruces con otras fuentes para perfilar a alguien y no
+  los uses para fines distintos de aquellos para los que se publicaron, salvo que
+  la ley lo permita.
 - **No sobrecargues los servidores.** Descarga solo lo que necesitas y no
   repitas descargas grandes sin motivo. Los servidores públicos los pagamos
   entre todos, y otras personas también los están usando.
@@ -295,7 +335,7 @@ autor, publica GeoSonda.
 - **Los datos son de quien los publica.** Pertenecen a cada institución o
   portal, con sus propias condiciones. Pudumaps no es dueño de esos datos ni
   garantiza que estén completos, correctos o actualizados. GeoSonda es un
-  proyecto independiente: no pertenece a la IDE Chile, a geoportal.cl ni a
+  proyecto independiente: no pertenece a la IDE Chile, a geoportal.cl, al SII ni a
   las instituciones que publican los datos, ni cuenta con su respaldo.
 - **Se entrega «tal cual».** GeoSonda se ofrece gratis y sin garantías de que
   funcione con todos los visores ni de que no tenga errores. Un sitio puede
@@ -308,8 +348,8 @@ autor, publica GeoSonda.
     funcionamiento;
   - **protección de datos personales** (Ley 19.628, y la Ley 21.719 cuando
     entre en vigencia, prevista para el 15-10-2027);
-  - **propiedad intelectual** (Ley 17.336), incluidas las licencias de cada
-    fuente de datos.
+  - **propiedad intelectual** (Ley 17.336), incluidas las licencias y
+    condiciones de uso de cada fuente de datos.
 - **Límites de este aviso.** Nada de lo anterior excluye la responsabilidad que
   la ley no permite excluir, como la que corresponda por dolo o culpa grave, ni
   limita los derechos irrenunciables que tengas como consumidor.
