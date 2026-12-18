@@ -78,8 +78,8 @@ si el servidor de la institución no está respondiendo.
 El Servicio de Impuestos Internos publica su cartografía
 [comuna por comuna](https://www.sii.cl/servicios_online/1048-cartografia_digital-.html),
 en archivos comprimidos. En GeoSonda abres **Fuentes conocidas**, eliges la
-opción del **SII**, marcas las comunas o regiones que necesitas y quedan juntas
-en un solo GeoPackage, con estas capas:
+opción del **SII**, marcas las comunas o regiones que necesitas y obtienes estas
+capas:
 
 - **Predios**: el contorno de cada uno con su rol, destino, dirección y avalúo
   fiscal. En los edificios y condominios (`Bien común`) indica cuántas unidades
@@ -88,6 +88,24 @@ en un solo GeoPackage, con estas capas:
   estacionamientos.
 - **Áreas homogéneas** (opcional): zonas con el valor unitario del suelo que usó
   cada reavalúo.
+
+Eliges también el formato:
+
+- **GeoPackage** (el que viene elegido): un solo archivo con todas las comunas,
+  para QGIS o ArcGIS.
+- **GeoJSON**: una carpeta con un archivo por comuna y capa, en longitud y
+  latitud (WGS 84), para mapas web o programación. Ocupa cerca del doble que el
+  GeoPackage.
+- **Tabla CSV**: una carpeta con una tabla por comuna y capa, sin contornos, para
+  Excel o planillas. Trae la latitud y longitud de un punto de cada predio. En
+  Excel, un rol como `1-2` puede verse como fecha: usa las columnas `MANZANA` y
+  `PREDIO`.
+
+Los archivos quedan solo en tu computador. Con el GeoJSON y el CSV se guarda
+además `SII_fuentes.txt`, que dice cómo citar la fuente. Cada descarga va a una
+carpeta nueva; si con **Cambiar…** eliges una que ya tiene el nombre de esas
+comunas, los archivos se guardan ahí mismo, junto a los que tenga y sin
+reemplazar ninguno.
 
 Para mirar antes de descargar, elige una comuna y pulsa **Vista previa**: se abre
 en tu navegador un mapa con hasta 400 predios de un mismo sector, y al hacer clic
@@ -107,8 +125,8 @@ Antes de usarlos, ten en cuenta:
   relacionarse con una persona. No los uses para perfilar ni molestar a nadie.
 - Un mismo rol puede aparecer en varias filas. Para sumar avalúos sin contar de
   más, usa la capa de roles y suma `AVALUO_TOTAL / VECES`.
-- Isla de Pascua y Juan Fernández quedan en capas propias, porque usan otro
-  sistema de coordenadas.
+- En el GeoPackage, Isla de Pascua y Juan Fernández quedan en capas propias,
+  porque usan otro sistema de coordenadas.
 - Si el SII no tiene publicado el archivo de una comuna, GeoSonda lo avisa y
   baja las demás.
 - En diciembre de 2026, los archivos de once comunas aparecían en la página del
